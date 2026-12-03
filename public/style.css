@@ -1,3 +1,4 @@
+@font-face { font-family: "Maria Clara Swash"; src: url("fonts/ALTMariaClara-Swash.otf") format("opentype"); font-display: swap; }
 body {
   margin: 0;
   background-color: #ffffff;
@@ -108,10 +109,11 @@ body {
      in centers the frame and caption by what's visible, not by empty space */
   margin: 0 auto -0.27em;
 
-  font-family: 'Sirivennela', cursive;
-  /* Sirivennela runs small and tightly spaced, so size it up and open the word gaps */
-  font-size: clamp(2.25rem, 6.5vw, 4.5rem);
-  word-spacing: 0.15em;
+  /* the same display face as mckayla.com, with its swashes on */
+  font-family: 'Maria Clara Swash', 'Sirivennela', cursive;
+  font-feature-settings: "swsh" 1;
+  font-size: clamp(2rem, 5.5vw, 3.75rem);
+  word-spacing: 0.05em;
   color: #1a1a1a;
   /* the example words and Enter arrow */
   --ink-faint: rgba(26, 26, 26, 0.3);
@@ -276,15 +278,17 @@ body {
     margin: 0 0 1.1em;
 }
 
-/* the essay's title: same quiet sans-serif, a step up in size and weight */
+/* the essay's title, in the caption's display face */
 .statement-heading {
+    font-family: 'Maria Clara Swash', 'Libre Franklin', sans-serif;
+    font-feature-settings: "swsh" 1;
     /* the same gap above and below: the paragraph above ends with a 1.1em
        (0.99rem) margin, so the heading's own margin matches it below */
     margin: 0 0 0.99rem;
-    font-size: 1.05rem;
+    font-size: 1.6rem;
     font-weight: 400;
-    line-height: 1.4;
-    color: #4a4a4a;
+    line-height: 1.3;
+    color: #1a1a1a;
     text-wrap: balance;
 }
 
