@@ -1,6 +1,6 @@
 @font-face { font-family: "Maria Clara Swash"; src: url("fonts/ALTMariaClara-Swash.otf") format("opentype"); font-display: swap; }
 /* --page-bg: white by default; ?bg=<hex> (e.g. when embedded on a colored page) swaps it */
-:root { --page-bg: #ffffff; }
+:root { --page-bg: #ffffff; --vh: 100vh; }
 body {
   margin: 0;
   background-color: var(--page-bg);
@@ -8,7 +8,7 @@ body {
 
 /* frame and caption sit together in the middle of the page */
 .piece {
-  min-height: 100vh;
+  min-height: var(--vh);
   box-sizing: border-box;
   padding: 2rem 1rem;
 
@@ -44,7 +44,7 @@ body {
 
     /* 16:9 canvas, capped at the old 500px max height, and short enough that
        the frame (17.4% of the canvas height) plus a two-line caption fit on screen */
-    --canvas-width: min(72vw, 889px, calc((100vh - 18rem) / 1.174 * 16 / 9));
+    --canvas-width: min(72vw, 889px, calc((var(--vh) - 18rem) / 1.174 * 16 / 9));
     --canvas-long-side: var(--canvas-width);
     width: var(--canvas-width);
     aspect-ratio: 16 / 9;
@@ -89,7 +89,7 @@ body {
 @media (orientation: portrait) {
     .picCard {
         /* 70vw leaves room for the frame, which is much thicker relative to a narrow canvas */
-        --canvas-width: min(70vw, 500px, calc((100vh - 18rem) / 1.098 * 9 / 16));
+        --canvas-width: min(70vw, 500px, calc((var(--vh) - 18rem) / 1.098 * 9 / 16));
         --canvas-long-side: calc(var(--canvas-width) * 16 / 9);
         aspect-ratio: 9 / 16;
     }
@@ -995,3 +995,7 @@ textarea.search {
 .bar-progress:active .bar-progress-fill {
     transition: none;
 }
+
+/* embedded (?embed): the host page scrolls, so this page grows to its content; the host passes its window height as --vh */
+html.embedded, html.embedded body { overflow: hidden; }
+html.embedded .page-scrim { display: none; }
