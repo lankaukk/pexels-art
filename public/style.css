@@ -1,7 +1,9 @@
 @font-face { font-family: "Maria Clara Swash"; src: url("fonts/ALTMariaClara-Swash.otf") format("opentype"); font-display: swap; }
+/* --page-bg: white by default; ?bg=<hex> (e.g. when embedded on a colored page) swaps it */
+:root { --page-bg: #ffffff; }
 body {
   margin: 0;
-  background-color: #ffffff;
+  background-color: var(--page-bg);
 }
 
 /* frame and caption sit together in the middle of the page */
@@ -660,7 +662,7 @@ body {
     right: 0;
     bottom: 0;
     height: calc(4.5rem + env(safe-area-inset-bottom, 0px));
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff 85%);
+    background: linear-gradient(to bottom, transparent, var(--page-bg) 85%);
     pointer-events: none;
     z-index: 5;
 }
@@ -720,7 +722,7 @@ textarea.search {
     padding: 0 0.6rem 0 0.25rem;
     border-top: 1px solid #dcdcdc;
     border-bottom: 1px solid #dcdcdc;
-    background: #fff;
+    background: var(--page-bg);
     color: var(--bar-ink);
 }
 
